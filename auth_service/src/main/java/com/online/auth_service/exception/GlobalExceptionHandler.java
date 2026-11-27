@@ -59,6 +59,11 @@ public class GlobalExceptionHandler {
         logger.error("Unexpected error on {}", request.getRequestURI(), ex);
         return build(HttpStatus.INTERNAL_SERVER_ERROR, "Something went wrong", request, Map.of());
     }
+    
+    @ExceptionHandler(InvalidCredentialsException.class)
+    public ResponseEntity<ApiError> handleInvalidCredentials(InvalidCredentialsException ex, HttpServletRequest request) {
+        return build(HttpStatus.UNAUTHORIZED, ex.getMessage(), request, Map.of());
+    }
 
     private ResponseEntity<ApiError> build(HttpStatus status, String message,
         HttpServletRequest request, Map<String, String> fieldErrors) {
