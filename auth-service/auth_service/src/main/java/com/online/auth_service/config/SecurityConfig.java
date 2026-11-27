@@ -20,11 +20,11 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .csrf(csrf -> csrf.disable())
-            .sessionManagement(session ->
-                    session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-            .authorizeHttpRequests(auth -> auth
-                    .requestMatchers("/actuator/health/**", "/api/auth/**").permitAll()
-                    .anyRequest().authenticated());
+            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))          
+            .authorizeHttpRequests(auth -> auth.requestMatchers("/actuator/health/**", "/api/auth/**")
+            .permitAll()
+            .anyRequest()
+            .authenticated());
         return http.build();
     }
 }
