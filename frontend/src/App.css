@@ -1,0 +1,30 @@
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e4e7eb;
+  text-align: left;
+}
+
+th {
+  background: #eef1f5;
+}
+
+.number {
+  text-align: right;
+}
+
+.error {
+  color: #b42318;
+}
